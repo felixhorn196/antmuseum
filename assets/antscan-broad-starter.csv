@@ -1,0 +1,8 @@
+
+id,species,common,subfamily,caste,habitat,role,bodyPlan,mandibleLength,mandibleCurvature,thoraxRatio,headWidth,bodyLength,legLength,spineLength,eyeSize,soldierScale,queenScale,meshUrl,thumbnail,notes
+atta-cephalotes,Atta cephalotes,Leaf-cutter ant,Myrmicinae,worker,Neotropical forest floor,Herbivore-farmer,robust polymorphic,2.9,0.42,1.38,3.5,12.6,8.7,0.9,0.7,1.48,1.92,,,Broad-diversity starter specimen
+odontomachus-bauri,Odontomachus bauri,Trap-jaw ant,Ponerinae,worker,Leaf litter and low vegetation,Ambush predator,elongate fast-strike,4.4,0.16,1.22,2.5,10.9,9.1,0.2,0.8,1.00,1.34,,,Broad-diversity starter specimen
+cephalotes-atratus,Cephalotes atratus,Turtle ant,Myrmicinae,worker,Canopy nest networks,Arboreal glider,flattened armored,1.6,0.58,1.06,3.9,9.6,7.2,1.1,0.6,1.25,1.63,,,Broad-diversity starter specimen
+eciton-burchellii,Eciton burchellii,Army ant,Dorylinae,soldier,Tropical forest raids,Nomadic predator,long-legged raider,3.7,0.31,1.44,3.1,14.8,12.2,0.1,0.3,1.00,2.74,,,Broad-diversity starter specimen
+camponotus-pennsylvanicus,Camponotus pennsylvanicus,Carpenter ant,Formicinae,worker,Deadwood and built structures,Wood excavator,generalist robust,2.2,0.49,1.28,2.8,11.2,8.5,0.0,0.7,1.18,1.87,,,Broad-diversity starter specimen
+cataglyphis-bicolor,Cataglyphis bicolor,Desert runner ant,Formicinae,worker,Hot arid plains,Thermal scavenger,cursorial gracile,1.9,0.27,1.18,2.1,9.8,11.7,0.0,0.9,1.00,1.51,,,Broad-diversity starter specimen

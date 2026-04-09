@@ -1,0 +1,102 @@
+{
+  "specimens": [
+    {
+      "id": "species-id",
+      "species": "Genus species",
+      "common": "Common label",
+      "role": "ecological role",
+      "bodyPlan": "body plan",
+      "clade": "clade name",
+      "caste": "worker",
+      "habitat": "habitat",
+      "diet": "diet",
+      "notes": "short functional note",
+      "traits": {
+        "mandibleLength": 0.0,
+        "mandibleCurvature": 0.0,
+        "thoraxRatio": 0.0,
+        "headWidth": 0.0,
+        "bodyLength": 0.0,
+        "legLength": 0.0,
+        "spineLength": 0.0,
+        "eyeSize": 0.0
+      },
+      "casteDiff": {
+        "worker": 1.0,
+        "soldier": 1.0,
+        "queen": 1.0
+      },
+      "body": {
+        "head": [
+          1,
+          1,
+          1
+        ],
+        "mesosoma": [
+          1,
+          1,
+          1
+        ],
+        "gaster": [
+          1,
+          1,
+          1
+        ],
+        "color": "#7a4f2f",
+        "mandibleScale": 1,
+        "legScale": 1,
+        "spines": false
+      },
+      "ecology": [
+        "trait label"
+      ],
+      "phylo": {
+        "x": 0,
+        "y": 0,
+        "parent": "root"
+      },
+      "meshUrl": "./assets/specimens/species-id.glb",
+      "thumbnail": "./assets/specimens/species-id.png",
+      "landmarks": {
+        "mandible_tip_left": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mandible_tip_right": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mandible_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "thorax_anterior": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "thorax_posterior": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "leg_anchor_left": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "leg_anchor_right": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "phylogeny": {
+    "note": "Use the same parent ids as the web app's tree structure, or replace the tree renderer to ingest a Newick-derived JSON."
+  }
+}

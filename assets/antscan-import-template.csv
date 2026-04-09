@@ -1,0 +1,3 @@
+
+id,species,common,subfamily,caste,habitat,locality,role,bodyPlan,mandibleLength,mandibleCurvature,thoraxRatio,headWidth,bodyLength,legLength,spineLength,eyeSize,soldierScale,queenScale,meshUrl,thumbnail,notes
+acromyrmex-octospinosus-worker,Acromyrmex octospinosus,Leaf-cutter ant,Myrmicinae,worker,Neotropical forest,Panama,Herbivore-farmer,robust polymorphic,2.7,0.41,1.35,3.2,11.8,8.1,0.8,0.7,1.35,1.8,./assets/specimens/acromyrmex-octospinosus-worker.glb,./assets/specimens/acromyrmex-octospinosus-worker.png,Imported sample row

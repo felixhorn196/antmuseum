@@ -1,0 +1,758 @@
+{
+  "specimens": [
+    {
+      "id": "specimen-1",
+      "species": "specimen-1",
+      "common": "specimen-1",
+      "role": "Unclassified ecology",
+      "bodyPlan": "generalist",
+      "clade": "Unknown clade",
+      "caste": "worker",
+      "habitat": "Unknown habitat",
+      "diet": "Unknown diet",
+      "notes": "Imported from Antscan-style metadata.",
+      "traits": {
+        "mandibleLength": 0.0,
+        "mandibleCurvature": 0.0,
+        "thoraxRatio": 0.0,
+        "headWidth": 0.0,
+        "bodyLength": 0.0,
+        "legLength": 0.0,
+        "spineLength": 0.0,
+        "eyeSize": 0.0
+      },
+      "casteDiff": {
+        "worker": 1.0,
+        "soldier": 1.0,
+        "queen": 1.0
+      },
+      "body": {
+        "head": [
+          2.2,
+          1.5,
+          2.1
+        ],
+        "mesosoma": [
+          2.5,
+          1.5,
+          1.8
+        ],
+        "gaster": [
+          2.4,
+          1.8,
+          2.5
+        ],
+        "color": "#7a4f2f",
+        "mandibleScale": 1.0,
+        "legScale": 1.0,
+        "spines": false
+      },
+      "ecology": [
+        "Unclassified ecology"
+      ],
+      "phylo": {
+        "x": 140,
+        "y": 90,
+        "parent": "myrmicinae-root"
+      },
+      "meshUrl": "",
+      "thumbnail": ""
+    },
+    {
+      "id": "specimen-2",
+      "species": "specimen-2",
+      "common": "specimen-2",
+      "role": "Herbivore-farmer",
+      "bodyPlan": "robust polymorphic",
+      "clade": "Unknown clade",
+      "caste": "worker",
+      "habitat": "Unknown habitat",
+      "diet": "Unknown diet",
+      "notes": "Imported from Antscan-style metadata.",
+      "traits": {
+        "mandibleLength": 0.0,
+        "mandibleCurvature": 0.0,
+        "thoraxRatio": 0.0,
+        "headWidth": 0.0,
+        "bodyLength": 0.0,
+        "legLength": 0.0,
+        "spineLength": 0.0,
+        "eyeSize": 0.0
+      },
+      "casteDiff": {
+        "worker": 1.0,
+        "soldier": 1.0,
+        "queen": 1.0
+      },
+      "body": {
+        "head": [
+          2.2,
+          1.5,
+          2.1
+        ],
+        "mesosoma": [
+          2.5,
+          1.5,
+          1.8
+        ],
+        "gaster": [
+          2.4,
+          1.8,
+          2.5
+        ],
+        "color": "#7a4f2f",
+        "mandibleScale": 1.0,
+        "legScale": 1.0,
+        "spines": false
+      },
+      "ecology": [
+        "Herbivore-farmer"
+      ],
+      "phylo": {
+        "x": 260,
+        "y": 90,
+        "parent": "myrmicinae-root"
+      },
+      "meshUrl": "",
+      "thumbnail": ""
+    },
+    {
+      "id": "specimen-3",
+      "species": "specimen-3",
+      "common": "specimen-3",
+      "role": "Predator",
+      "bodyPlan": "elongate fast-strike",
+      "clade": "Unknown clade",
+      "caste": "worker",
+      "habitat": "Unknown habitat",
+      "diet": "Unknown diet",
+      "notes": "Imported from Antscan-style metadata.",
+      "traits": {
+        "mandibleLength": 0.0,
+        "mandibleCurvature": 0.0,
+        "thoraxRatio": 0.0,
+        "headWidth": 0.0,
+        "bodyLength": 0.0,
+        "legLength": 0.0,
+        "spineLength": 0.0,
+        "eyeSize": 0.0
+      },
+      "casteDiff": {
+        "worker": 1.0,
+        "soldier": 1.0,
+        "queen": 1.0
+      },
+      "body": {
+        "head": [
+          2.2,
+          1.5,
+          2.1
+        ],
+        "mesosoma": [
+          2.5,
+          1.5,
+          1.8
+        ],
+        "gaster": [
+          2.4,
+          1.8,
+          2.5
+        ],
+        "color": "#7a4f2f",
+        "mandibleScale": 1.0,
+        "legScale": 1.0,
+        "spines": false
+      },
+      "ecology": [
+        "Predator"
+      ],
+      "phylo": {
+        "x": 380,
+        "y": 90,
+        "parent": "myrmicinae-root"
+      },
+      "meshUrl": "",
+      "thumbnail": ""
+    },
+    {
+      "id": "specimen-4",
+      "species": "specimen-4",
+      "common": "specimen-4",
+      "role": "Arboreal glider",
+      "bodyPlan": "flattened armored",
+      "clade": "Unknown clade",
+      "caste": "worker",
+      "habitat": "Unknown habitat",
+      "diet": "Unknown diet",
+      "notes": "Imported from Antscan-style metadata.",
+      "traits": {
+        "mandibleLength": 0.0,
+        "mandibleCurvature": 0.0,
+        "thoraxRatio": 0.0,
+        "headWidth": 0.0,
+        "bodyLength": 0.0,
+        "legLength": 0.0,
+        "spineLength": 0.0,
+        "eyeSize": 0.0
+      },
+      "casteDiff": {
+        "worker": 1.0,
+        "soldier": 1.0,
+        "queen": 1.0
+      },
+      "body": {
+        "head": [
+          2.2,
+          1.5,
+          2.1
+        ],
+        "mesosoma": [
+          2.5,
+          1.5,
+          1.8
+        ],
+        "gaster": [
+          2.4,
+          1.8,
+          2.5
+        ],
+        "color": "#7a4f2f",
+        "mandibleScale": 1.0,
+        "legScale": 1.0,
+        "spines": false
+      },
+      "ecology": [
+        "Arboreal glider"
+      ],
+      "phylo": {
+        "x": 140,
+        "y": 180,
+        "parent": "myrmicinae-root"
+      },
+      "meshUrl": "",
+      "thumbnail": ""
+    },
+    {
+      "id": "specimen-5",
+      "species": "specimen-5",
+      "common": "specimen-5",
+      "role": "Predator",
+      "bodyPlan": "long-legged raider",
+      "clade": "Unknown clade",
+      "caste": "worker",
+      "habitat": "Unknown habitat",
+      "diet": "Unknown diet",
+      "notes": "Imported from Antscan-style metadata.",
+      "traits": {
+        "mandibleLength": 0.0,
+        "mandibleCurvature": 0.0,
+        "thoraxRatio": 0.0,
+        "headWidth": 0.0,
+        "bodyLength": 0.0,
+        "legLength": 0.0,
+        "spineLength": 0.0,
+        "eyeSize": 0.0
+      },
+      "casteDiff": {
+        "worker": 1.0,
+        "soldier": 1.0,
+        "queen": 1.0
+      },
+      "body": {
+        "head": [
+          2.2,
+          1.5,
+          2.1
+        ],
+        "mesosoma": [
+          2.5,
+          1.5,
+          1.8
+        ],
+        "gaster": [
+          2.4,
+          1.8,
+          2.5
+        ],
+        "color": "#7a4f2f",
+        "mandibleScale": 1.0,
+        "legScale": 1.0,
+        "spines": false
+      },
+      "ecology": [
+        "Predator"
+      ],
+      "phylo": {
+        "x": 260,
+        "y": 180,
+        "parent": "myrmicinae-root"
+      },
+      "meshUrl": "",
+      "thumbnail": ""
+    },
+    {
+      "id": "specimen-6",
+      "species": "specimen-6",
+      "common": "specimen-6",
+      "role": "Wood excavator",
+      "bodyPlan": "generalist",
+      "clade": "Unknown clade",
+      "caste": "worker",
+      "habitat": "Unknown habitat",
+      "diet": "Unknown diet",
+      "notes": "Imported from Antscan-style metadata.",
+      "traits": {
+        "mandibleLength": 0.0,
+        "mandibleCurvature": 0.0,
+        "thoraxRatio": 0.0,
+        "headWidth": 0.0,
+        "bodyLength": 0.0,
+        "legLength": 0.0,
+        "spineLength": 0.0,
+        "eyeSize": 0.0
+      },
+      "casteDiff": {
+        "worker": 1.0,
+        "soldier": 1.0,
+        "queen": 1.0
+      },
+      "body": {
+        "head": [
+          2.2,
+          1.5,
+          2.1
+        ],
+        "mesosoma": [
+          2.5,
+          1.5,
+          1.8
+        ],
+        "gaster": [
+          2.4,
+          1.8,
+          2.5
+        ],
+        "color": "#7a4f2f",
+        "mandibleScale": 1.0,
+        "legScale": 1.0,
+        "spines": false
+      },
+      "ecology": [
+        "Wood excavator"
+      ],
+      "phylo": {
+        "x": 380,
+        "y": 180,
+        "parent": "myrmicinae-root"
+      },
+      "meshUrl": "",
+      "thumbnail": ""
+    },
+    {
+      "id": "specimen-7",
+      "species": "specimen-7",
+      "common": "specimen-7",
+      "role": "Thermal scavenger",
+      "bodyPlan": "cursorial gracile",
+      "clade": "Unknown clade",
+      "caste": "worker",
+      "habitat": "Unknown habitat",
+      "diet": "Unknown diet",
+      "notes": "Imported from Antscan-style metadata.",
+      "traits": {
+        "mandibleLength": 0.0,
+        "mandibleCurvature": 0.0,
+        "thoraxRatio": 0.0,
+        "headWidth": 0.0,
+        "bodyLength": 0.0,
+        "legLength": 0.0,
+        "spineLength": 0.0,
+        "eyeSize": 0.0
+      },
+      "casteDiff": {
+        "worker": 1.0,
+        "soldier": 1.0,
+        "queen": 1.0
+      },
+      "body": {
+        "head": [
+          2.2,
+          1.5,
+          2.1
+        ],
+        "mesosoma": [
+          2.5,
+          1.5,
+          1.8
+        ],
+        "gaster": [
+          2.4,
+          1.8,
+          2.5
+        ],
+        "color": "#7a4f2f",
+        "mandibleScale": 1.0,
+        "legScale": 1.0,
+        "spines": false
+      },
+      "ecology": [
+        "Thermal scavenger"
+      ],
+      "phylo": {
+        "x": 140,
+        "y": 270,
+        "parent": "myrmicinae-root"
+      },
+      "meshUrl": "",
+      "thumbnail": ""
+    },
+    {
+      "id": "leptanilla-swani",
+      "species": "Leptanilla swani",
+      "common": "Leptanilla swani",
+      "role": "Subterranean specialist",
+      "bodyPlan": "tiny blind excavator",
+      "clade": "Leptanillinae",
+      "caste": "worker",
+      "habitat": "Broad Antscan starter",
+      "diet": "Broad Antscan starter",
+      "notes": "Added to widen coverage across extant ant lineages.",
+      "traits": {
+        "mandibleLength": 0,
+        "mandibleCurvature": 0,
+        "thoraxRatio": 0,
+        "headWidth": 0,
+        "bodyLength": 0,
+        "legLength": 0,
+        "spineLength": 0,
+        "eyeSize": 0
+      },
+      "casteDiff": {
+        "worker": 1,
+        "soldier": 1,
+        "queen": 1
+      },
+      "body": {
+        "head": [
+          2,
+          1,
+          2
+        ],
+        "mesosoma": [
+          2,
+          1,
+          2
+        ],
+        "gaster": [
+          2,
+          2,
+          2
+        ],
+        "color": "#7a4f2f",
+        "mandibleScale": 1,
+        "legScale": 1,
+        "spines": false
+      },
+      "ecology": [
+        "starter coverage"
+      ],
+      "phylo": {
+        "x": 260,
+        "y": 220,
+        "parent": "root"
+      },
+      "meshUrl": "",
+      "thumbnail": ""
+    },
+    {
+      "id": "aneuretus-simoni",
+      "species": "Aneuretus simoni",
+      "common": "Aneuretus simoni",
+      "role": "Relict arboreal forager",
+      "bodyPlan": "relict gracile",
+      "clade": "Aneuretinae",
+      "caste": "worker",
+      "habitat": "Broad Antscan starter",
+      "diet": "Broad Antscan starter",
+      "notes": "Added to widen coverage across extant ant lineages.",
+      "traits": {
+        "mandibleLength": 0,
+        "mandibleCurvature": 0,
+        "thoraxRatio": 0,
+        "headWidth": 0,
+        "bodyLength": 0,
+        "legLength": 0,
+        "spineLength": 0,
+        "eyeSize": 0
+      },
+      "casteDiff": {
+        "worker": 1,
+        "soldier": 1,
+        "queen": 1
+      },
+      "body": {
+        "head": [
+          2,
+          1,
+          2
+        ],
+        "mesosoma": [
+          2,
+          1,
+          2
+        ],
+        "gaster": [
+          2,
+          2,
+          2
+        ],
+        "color": "#7a4f2f",
+        "mandibleScale": 1,
+        "legScale": 1,
+        "spines": false
+      },
+      "ecology": [
+        "starter coverage"
+      ],
+      "phylo": {
+        "x": 380,
+        "y": 220,
+        "parent": "root"
+      },
+      "meshUrl": "",
+      "thumbnail": ""
+    },
+    {
+      "id": "ectatomma-ruidum",
+      "species": "Ectatomma ruidum",
+      "common": "Ectatomma ruidum",
+      "role": "Ground predator",
+      "bodyPlan": "stout striker",
+      "clade": "Ectatomminae",
+      "caste": "worker",
+      "habitat": "Broad Antscan starter",
+      "diet": "Broad Antscan starter",
+      "notes": "Added to widen coverage across extant ant lineages.",
+      "traits": {
+        "mandibleLength": 0,
+        "mandibleCurvature": 0,
+        "thoraxRatio": 0,
+        "headWidth": 0,
+        "bodyLength": 0,
+        "legLength": 0,
+        "spineLength": 0,
+        "eyeSize": 0
+      },
+      "casteDiff": {
+        "worker": 1,
+        "soldier": 1,
+        "queen": 1
+      },
+      "body": {
+        "head": [
+          2,
+          1,
+          2
+        ],
+        "mesosoma": [
+          2,
+          1,
+          2
+        ],
+        "gaster": [
+          2,
+          2,
+          2
+        ],
+        "color": "#7a4f2f",
+        "mandibleScale": 1,
+        "legScale": 1,
+        "spines": false
+      },
+      "ecology": [
+        "starter coverage"
+      ],
+      "phylo": {
+        "x": 140,
+        "y": 290,
+        "parent": "root"
+      },
+      "meshUrl": "",
+      "thumbnail": ""
+    },
+    {
+      "id": "myrmecia-gulosa",
+      "species": "Myrmecia gulosa",
+      "common": "Myrmecia gulosa",
+      "role": "Bull ant predator",
+      "bodyPlan": "large-eyed hunter",
+      "clade": "Myrmeciinae",
+      "caste": "worker",
+      "habitat": "Broad Antscan starter",
+      "diet": "Broad Antscan starter",
+      "notes": "Added to widen coverage across extant ant lineages.",
+      "traits": {
+        "mandibleLength": 0,
+        "mandibleCurvature": 0,
+        "thoraxRatio": 0,
+        "headWidth": 0,
+        "bodyLength": 0,
+        "legLength": 0,
+        "spineLength": 0,
+        "eyeSize": 0
+      },
+      "casteDiff": {
+        "worker": 1,
+        "soldier": 1,
+        "queen": 1
+      },
+      "body": {
+        "head": [
+          2,
+          1,
+          2
+        ],
+        "mesosoma": [
+          2,
+          1,
+          2
+        ],
+        "gaster": [
+          2,
+          2,
+          2
+        ],
+        "color": "#7a4f2f",
+        "mandibleScale": 1,
+        "legScale": 1,
+        "spines": false
+      },
+      "ecology": [
+        "starter coverage"
+      ],
+      "phylo": {
+        "x": 260,
+        "y": 290,
+        "parent": "root"
+      },
+      "meshUrl": "",
+      "thumbnail": ""
+    },
+    {
+      "id": "apomyrma-stygia",
+      "species": "Apomyrma stygia",
+      "common": "Apomyrma stygia",
+      "role": "Subterranean predator",
+      "bodyPlan": "cryptic slender",
+      "clade": "Apomyrminae",
+      "caste": "worker",
+      "habitat": "Broad Antscan starter",
+      "diet": "Broad Antscan starter",
+      "notes": "Added to widen coverage across extant ant lineages.",
+      "traits": {
+        "mandibleLength": 0,
+        "mandibleCurvature": 0,
+        "thoraxRatio": 0,
+        "headWidth": 0,
+        "bodyLength": 0,
+        "legLength": 0,
+        "spineLength": 0,
+        "eyeSize": 0
+      },
+      "casteDiff": {
+        "worker": 1,
+        "soldier": 1,
+        "queen": 1
+      },
+      "body": {
+        "head": [
+          2,
+          1,
+          2
+        ],
+        "mesosoma": [
+          2,
+          1,
+          2
+        ],
+        "gaster": [
+          2,
+          2,
+          2
+        ],
+        "color": "#7a4f2f",
+        "mandibleScale": 1,
+        "legScale": 1,
+        "spines": false
+      },
+      "ecology": [
+        "starter coverage"
+      ],
+      "phylo": {
+        "x": 380,
+        "y": 290,
+        "parent": "root"
+      },
+      "meshUrl": "",
+      "thumbnail": ""
+    },
+    {
+      "id": "proceratium-google",
+      "species": "Proceratium google",
+      "common": "Proceratium google",
+      "role": "Cryptic hunter",
+      "bodyPlan": "compact hidden",
+      "clade": "Proceratiinae",
+      "caste": "worker",
+      "habitat": "Broad Antscan starter",
+      "diet": "Broad Antscan starter",
+      "notes": "Added to widen coverage across extant ant lineages.",
+      "traits": {
+        "mandibleLength": 0,
+        "mandibleCurvature": 0,
+        "thoraxRatio": 0,
+        "headWidth": 0,
+        "bodyLength": 0,
+        "legLength": 0,
+        "spineLength": 0,
+        "eyeSize": 0
+      },
+      "casteDiff": {
+        "worker": 1,
+        "soldier": 1,
+        "queen": 1
+      },
+      "body": {
+        "head": [
+          2,
+          1,
+          2
+        ],
+        "mesosoma": [
+          2,
+          1,
+          2
+        ],
+        "gaster": [
+          2,
+          2,
+          2
+        ],
+        "color": "#7a4f2f",
+        "mandibleScale": 1,
+        "legScale": 1,
+        "spines": false
+      },
+      "ecology": [
+        "starter coverage"
+      ],
+      "phylo": {
+        "x": 140,
+        "y": 360,
+        "parent": "root"
+      },
+      "meshUrl": "",
+      "thumbnail": ""
+    }
+  ]
+}

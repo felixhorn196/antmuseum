@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antscan Morphospace Museum</title>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=cabinet-grotesk@500,700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+      --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem;
+      --space-12: 3rem; --space-16: 4rem; --space-20: 5rem;
+      --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem; --radius-xl: 1rem; --radius-full: 9999px;
+      --font-body: 'Satoshi', Inter, sans-serif;
+      --font-display: 'Cabinet Grotesk', 'Satoshi', sans-serif;
+      --color-bg: #f7f6f2; --color-surface: #f9f8f5; --color-surface-2: #fbfbf9; --color-surface-offset: #f3f0ec;
+      --color-surface-dynamic: #e6e4df; --color-divider: #dcd9d5; --color-border: #d4d1ca;
+      --color-text: #28251d; --color-text-muted: #7a7974; --color-text-faint: #bab9b4; --color-text-inverse: #f9f8f4;
+      --color-primary: #01696f; --color-primary-hover: #0c4e54; --color-primary-highlight: #cedcd8;
+      --color-blue: #006494; --color-purple: #7a39bb; --color-orange: #da7101; --color-success: #437a22;
+      --shadow-sm: 0 1px 2px oklch(0.2 0.01 80 / 0.06); --shadow-md: 0 4px 12px oklch(0.2 0.01 80 / 0.08); --shadow-lg: 0 12px 32px oklch(0.2 0.01 80 / 0.12);
+    }
+    [data-theme="dark"] {
+      --color-bg: #171614; --color-surface: #1c1b19; --color-surface-2: #201f1d; --color-surface-offset: #1d1c1a;
+      --color-surface-dynamic: #2d2c2a; --color-divider: #262523; --color-border: #393836;
+      --color-text: #cdccca; --color-text-muted: #97958f; --color-text-faint: #696762; --color-text-inverse: #2b2a28;
+      --color-primary: #4f98a3; --color-primary-hover: #227f8b; --color-primary-highlight: #313b3b;
+      --color-blue: #5591c7; --color-purple: #a86fdf; --color-orange: #fdab43; --color-success: #6daa45;
+      --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.2); --shadow-md: 0 4px 12px oklch(0 0 0 / 0.3); --shadow-lg: 0 12px 32px oklch(0 0 0 / 0.4);
+    }
+    *,:before,:after{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;overflow:hidden}
+    body{min-height:100dvh;line-height:1.55;font-family:var(--font-body);font-size:var(--text-base);color:var(--color-text);background:radial-gradient(circle at top left, color-mix(in oklab, var(--color-primary) 18%, transparent), transparent 35%), var(--color-bg)}
+    img,svg,canvas{display:block;max-width:100%}
+    button,input,select{font:inherit;color:inherit}
+    button{cursor:pointer;background:none;border:none}
+    a{color:inherit;text-decoration:none}
+    :focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:var(--radius-sm)}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .app{display:grid;grid-template-columns:310px 1fr;grid-template-rows:auto 1fr;height:100dvh}
+    .sidebar{grid-row:1/-1;overflow-y:auto;overscroll-behavior:contain;padding:var(--space-6);background:color-mix(in oklab, var(--color-surface) 92%, var(--color-primary) 8%);border-right:1px solid color-mix(in oklab, var(--color-text) 12%, transparent)}
+    .header{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-4) var(--space-6);border-bottom:1px solid color-mix(in oklab, var(--color-text) 10%, transparent);background:color-mix(in oklab, var(--color-surface) 90%, transparent);backdrop-filter:blur(18px);position:sticky;top:0;z-index:20}
+    .main{grid-column:2;overflow-y:auto;overscroll-behavior:contain;padding:var(--space-6)}
+    .brand{display:flex;gap:var(--space-3);align-items:center;margin-bottom:var(--space-6)}
+    .brand svg{width:2.2rem;height:2.2rem;color:var(--color-primary)}
+    .brand h1{font-family:var(--font-display);font-size:var(--text-lg);line-height:1.1}
+    .brand p,.muted{color:var(--color-text-muted);font-size:var(--text-sm)}
+    .panel{background:linear-gradient(180deg,color-mix(in oklab,var(--color-surface) 92%, transparent),color-mix(in oklab,var(--color-surface-2) 92%, transparent));border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);box-shadow:var(--shadow-sm);border-radius:var(--radius-xl)}
+    .panel+.panel{margin-top:var(--space-4)}
+    .panel-inner{padding:var(--space-4)}
+    .stack{display:grid;gap:var(--space-4)}
+    .field{display:grid;gap:var(--space-2)}
+    .field label,.eyebrow{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-muted)}
+    .input,.select,.search{width:100%;padding:.8rem 1rem;border-radius:var(--radius-md);border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);background:var(--color-surface-offset);color:var(--color-text)}
+    .chip-row{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+    .chip{padding:.5rem .8rem;border-radius:var(--radius-full);font-size:var(--text-xs);border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);background:var(--color-surface-2);cursor:pointer}
+    .chip.active{background:var(--color-primary);color:var(--color-text-inverse);border-color:transparent}
+    .toolbar{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
+    .toolbar .search{max-width:22rem}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.8rem 1rem;border-radius:var(--radius-md);font-size:var(--text-sm);min-height:44px;border:1px solid color-mix(in oklab,var(--color-text) 12%, transparent);background:var(--color-surface)}
+    .button.primary{background:var(--color-primary);color:var(--color-text-inverse);border-color:transparent}
+    .button:hover{background:color-mix(in oklab,var(--color-primary-highlight) 40%, var(--color-surface))}
+    .button.primary:hover{background:var(--color-primary-hover)}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:var(--space-4);margin-bottom:var(--space-6)}
+    .hero h2{font-family:var(--font-display);font-size:var(--text-xl);line-height:1.05;margin-bottom:var(--space-3)}
+    .hero p{color:var(--color-text-muted);max-width:62ch}
+    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4);margin-top:var(--space-4)}
+    .kpi{padding:var(--space-4);border-radius:var(--radius-lg);background:color-mix(in oklab,var(--color-surface-offset) 80%, transparent);border:1px solid color-mix(in oklab,var(--color-text) 8%, transparent)}
+    .kpi strong{display:block;font-size:var(--text-lg);font-variant-numeric:tabular-nums lining-nums}
+    .layout{display:grid;grid-template-columns:1.2fr .8fr;gap:var(--space-6)}
+    .viewer-card{min-height:540px;position:relative;overflow:hidden}
+    #viewer3d{height:540px;border-radius:calc(var(--radius-xl) - 1px);background:radial-gradient(circle at top, color-mix(in oklab,var(--color-primary) 18%, transparent), transparent 25%), linear-gradient(180deg, color-mix(in oklab,var(--color-surface-2) 95%, transparent), color-mix(in oklab,var(--color-bg) 100%, transparent))}
+    .viewer-overlay{position:absolute;inset:auto var(--space-4) var(--space-4) var(--space-4);display:flex;gap:var(--space-2);flex-wrap:wrap}
+    .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin-top:var(--space-4)}
+    .swatch{display:flex;align-items:center;gap:.65rem;font-size:var(--text-sm);color:var(--color-text-muted)}
+    .dot{width:.9rem;height:.9rem;border-radius:999px}
+    .section-title{display:flex;justify-content:space-between;align-items:end;gap:var(--space-3);margin-bottom:var(--space-4)}
+    .section-title h3{font-size:var(--text-lg);font-weight:700}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+    .species-card{padding:var(--space-4);border-radius:var(--radius-lg);border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);background:var(--color-surface);display:grid;gap:var(--space-3);cursor:pointer;transition:transform 160ms ease, border-color 160ms ease, background 160ms ease}
+    .species-card:hover,.species-card.active{transform:translateY(-2px);border-color:color-mix(in oklab,var(--color-primary) 50%, var(--color-border));background:color-mix(in oklab,var(--color-surface) 75%, var(--color-primary-highlight))}
+    .species-card h4{font-size:var(--text-base)}
+    .traits{display:grid;gap:var(--space-2);font-size:var(--text-sm);color:var(--color-text-muted)}
+    .measure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+    .metric{padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-offset);border:1px solid color-mix(in oklab,var(--color-text) 8%, transparent)}
+    .metric strong{display:block;font-variant-numeric:tabular-nums lining-nums;font-size:var(--text-lg)}
+    .compare-table{width:100%;font-size:var(--text-sm)}
+    .compare-table th,.compare-table td{padding:.75rem;border-bottom:1px solid color-mix(in oklab,var(--color-text) 8%, transparent);text-align:left;vertical-align:top}
+    .compare-table th{position:sticky;top:0;background:var(--color-surface);z-index:1}
+    .phylo-wrap{display:grid;gap:var(--space-4)}
+    #phylogenySvg{width:100%;height:480px;background:var(--color-surface-offset);border-radius:var(--radius-lg);border:1px solid color-mix(in oklab,var(--color-text) 8%, transparent)}
+    .insight{padding:var(--space-4);border-radius:var(--radius-lg);background:color-mix(in oklab,var(--color-blue) 10%, var(--color-surface));border:1px solid color-mix(in oklab,var(--color-blue) 22%, transparent);font-size:var(--text-sm)}
+    .footer-note{padding:var(--space-4);font-size:var(--text-sm);color:var(--color-text-muted)}
+    .mono{font-variant-numeric:tabular-nums lining-nums}
+    .toggle-group{display:flex;gap:var(--space-2);flex-wrap:wrap}
+    .empty{padding:var(--space-6);text-align:center;color:var(--color-text-muted)}
+    @media (max-width: 1100px){.app{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}.sidebar{grid-row:auto;border-right:none;border-bottom:1px solid color-mix(in oklab,var(--color-text) 10%, transparent)}.header,.main{grid-column:1}.hero,.layout{grid-template-columns:1fr}.kpis,.cards,.measure-grid,.legend{grid-template-columns:1fr 1fr}}
+    @media (max-width: 760px){html,body{overflow:auto}.app{height:auto;display:block}.sidebar,.header,.main{overflow:visible}.main{padding:var(--space-4)}.sidebar{padding:var(--space-4)}.header{padding:var(--space-4)}.kpis,.cards,.measure-grid,.legend{grid-template-columns:1fr}.toolbar{flex-direction:column;align-items:stretch}.toolbar .search{max-width:none}#viewer3d{height:420px}}
+    @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <a href="#main" class="sr-only">Skip to content</a>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <svg viewBox="0 0 64 64" fill="none" aria-label="Antscan Museum logo">
+          <circle cx="16" cy="32" r="8" stroke="currentColor" stroke-width="4"/>
+          <circle cx="32" cy="22" r="7" stroke="currentColor" stroke-width="4"/>
+          <circle cx="48" cy="32" r="9" stroke="currentColor" stroke-width="4"/>
+          <path d="M8 28L3 22M8 36L3 42M26 18L22 10M38 18L42 10M56 28L61 22M56 36L61 42" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1>Antscan Morphospace Museum</h1>
+          <p>Living 3D atlas of ant form and function</p>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-inner stack">
+          <div class="field">
+            <label for="searchInput">Search species or trait</label>
+            <input id="searchInput" class="search" type="search" placeholder="leaf-cutter, trap-jaw, soldier…" />
+          </div>
+          <div class="field">
+            <label for="roleSelect">Ecological role</label>
+            <select id="roleSelect" class="select">
+              <option value="all">All roles</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bodyPlanSelect">Body plan</label>
+            <select id="bodyPlanSelect" class="select">
+              <option value="all">All body plans</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="eyebrow">Caste lens</span>
+            <div id="casteChips" class="chip-row"></div>
+          </div>
+          <div class="field">
+            <span class="eyebrow">Measure mode</span>
+            <div id="measureChips" class="chip-row"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-inner stack">
+          <div>
+            <div class="eyebrow">Museum modes</div>
+            <div class="toggle-group" id="modeButtons"></div>
+          </div>
+          <div class="insight" id="modeInsight"></div>
+        </div>
+      </section>
+
+      <section class="panel footer-note">
+        Prototype ready for deployment: connect the embedded sample schema to the new Antscan meshes, landmarks, and tree files, then host on Vercel, Netlify, or GitHub Pages.
+      </section>
+    </aside>
+
+    <header class="header">
+      <div>
+        <div class="eyebrow">Interactive web app</div>
+        <div class="muted">Compare anatomy, inspect caste allometry, and map convergent morphologies onto phylogeny.</div>
+      </div>
+      <div class="toolbar">
+        <button class="button" id="randomizeBtn">Random exhibit</button>
+        <button class="button" id="themeToggle" aria-label="Switch theme">◐</button>
+      </div>
+    </header>
+
+    <main id="main" class="main">
+      <section class="hero">
+        <div class="panel">
+          <div class="panel-inner">
+            <h2>Walk through ant form as a searchable, measurable landscape.</h2>
+            <p>This browser-native museum pairs a 3D specimen stage with live trait panels, side-by-side comparison, and a phylogeny overlay so body plan, caste, and ecological role can be explored in one place.</p>
+            <div class="kpis">
+              <div class="kpi"><span class="eyebrow">Specimens loaded</span><strong id="specimenCount">0</strong></div>
+              <div class="kpi"><span class="eyebrow">Roles</span><strong id="roleCount">0</strong></div>
+              <div class="kpi"><span class="eyebrow">Body plans</span><strong id="bodyPlanCount">0</strong></div>
+              <div class="kpi"><span class="eyebrow">Convergence pairs</span><strong id="convergenceCount">0</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-inner stack">
+            <div>
+              <div class="eyebrow">Trait dictionary</div>
+              <p class="muted">Mandible curvature tracks predation strategy, thorax proportion indexes locomotor and load-bearing tradeoffs, and caste deltas expose how workers, soldiers, and queens partition biomechanical roles.</p>
+            </div>
+            <div class="legend">
+              <div class="swatch"><span class="dot" style="background:var(--color-primary)"></span> Active specimen</div>
+              <div class="swatch"><span class="dot" style="background:var(--color-orange)"></span> Comparison specimen</div>
+              <div class="swatch"><span class="dot" style="background:var(--color-blue)"></span> Convergent clade signal</div>
+              <div class="swatch"><span class="dot" style="background:var(--color-success)"></span> Trait-selected landmarks</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="layout">
+        <div class="stack">
+          <section class="panel viewer-card">
+            <div id="viewer3d" aria-label="3D ant specimen viewer"></div>
+            <div class="viewer-overlay">
+              <button class="button primary" id="spinBtn">Pause rotation</button>
+              <button class="button" id="resetViewBtn">Reset view</button>
+              <button class="button" id="swapBtn">Swap pair</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-inner">
+              <div class="section-title">
+                <div>
+                  <div class="eyebrow">Trait measurements</div>
+                  <h3>Browser-side morphometrics</h3>
+                </div>
+                <div class="muted mono" id="measurementSummary"></div>
+              </div>
+              <div id="measurementGrid" class="measure-grid"></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-inner">
+              <div class="section-title">
+                <div>
+                  <div class="eyebrow">Species comparison</div>
+                  <h3>Form, function, and caste divergence</h3>
+                </div>
+              </div>
+              <div style="overflow:auto;">
+                <table class="compare-table" id="compareTable"></table>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="stack">
+          <section class="panel">
+            <div class="panel-inner">
+              <div class="section-title">
+                <div>
+                  <div class="eyebrow">Collection browser</div>
+                  <h3>Filterable exhibits</h3>
+                </div>
+                <div class="muted mono" id="resultCount"></div>
+              </div>
+              <div id="speciesCards" class="cards"></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-inner phylo-wrap">
+              <div class="section-title">
+                <div>
+                  <div class="eyebrow">Morphology × phylogeny</div>
+                  <h3>Convergence map</h3>
+                </div>
+              </div>
+              <svg id="phylogenySvg" viewBox="0 0 520 480" role="img" aria-label="Phylogeny linked to morphology"></svg>
+              <div class="insight" id="convergenceInsight"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'https://esm.sh/three@0.161.0';
+    import { OrbitControls } from 'https://esm.sh/three@0.161.0/examples/jsm/controls/OrbitControls.js';
+    import { GLTFLoader } from 'https://esm.sh/three@0.161.0/examples/jsm/loaders/GLTFLoader.js';
+
+    const specimens = (window.ANTSCAN_SPECIMENS || [
+      {
+        id:'atta-cephalotes', species:'Atta cephalotes', common:'Leaf-cutter ant', role:'Herbivore-farmer', bodyPlan:'robust polymorphic', clade:'Myrmicinae', caste:'worker', habitat:'Neotropical forest floor', diet:'Fungal agriculture', notes:'Major workers emphasize cutting and transport.',
+        traits:{ mandibleLength:2.9, mandibleCurvature:0.42, thoraxRatio:1.38, headWidth:3.5, bodyLength:12.6, legLength:8.7, spineLength:0.9, eyeSize:0.7 },
+        casteDiff:{ worker:1.00, soldier:1.48, queen:1.92 },
+        body:{ head:[2.6,1.9,2.3], mesosoma:[2.8,1.8,2.0], gaster:[2.4,2.2,2.8], color:'#7a4f2f', mandibleScale:1.1, legScale:1.0, spines:true },
+        ecology:['fungus farming','mass transport','trail systems'],
+        phylo:{ x:140, y:90, parent:'myrmicinae-root' }
+      },
+      {
+        id:'odontomachus-bauri', species:'Odontomachus bauri', common:'Trap-jaw ant', role:'Ambush predator', bodyPlan:'elongate fast-strike', clade:'Ponerinae', caste:'worker', habitat:'Leaf litter and low vegetation', diet:'Arthropod prey', notes:'Extreme mandible elongation supports ballistic prey capture.',
+        traits:{ mandibleLength:4.4, mandibleCurvature:0.16, thoraxRatio:1.22, headWidth:2.5, bodyLength:10.9, legLength:9.1, spineLength:0.2, eyeSize:0.8 },
+        casteDiff:{ worker:1.00, soldier:1.00, queen:1.34 },
+        body:{ head:[2.4,1.5,3.2], mesosoma:[2.6,1.4,1.8], gaster:[2.0,1.8,2.6], color:'#8f5b3d', mandibleScale:1.65, legScale:1.08, spines:false },
+        ecology:['predation','fast strike','leaf litter'],
+        phylo:{ x:150, y:330, parent:'ponerinae-root' }
+      },
+      {
+        id:'cephalotes-atratus', species:'Cephalotes atratus', common:'Turtle ant', role:'Arboreal glider', bodyPlan:'flattened armored', clade:'Myrmicinae', caste:'worker', habitat:'Canopy nest networks', diet:'Honeydew and pollen', notes:'Disc-like head and flattened mesosoma support arboreal defense.',
+        traits:{ mandibleLength:1.6, mandibleCurvature:0.58, thoraxRatio:1.06, headWidth:3.9, bodyLength:9.6, legLength:7.2, spineLength:1.1, eyeSize:0.6 },
+        casteDiff:{ worker:1.00, soldier:1.25, queen:1.63 },
+        body:{ head:[3.1,1.1,3.4], mesosoma:[2.5,1.1,2.4], gaster:[2.2,1.7,2.5], color:'#2f2a27', mandibleScale:0.8, legScale:0.95, spines:true },
+        ecology:['arboreal nesting','gliding','defense'],
+        phylo:{ x:250, y:140, parent:'myrmicinae-root' }
+      },
+      {
+        id:'eciton-burchellii', species:'Eciton burchellii', common:'Army ant', role:'Nomadic predator', bodyPlan:'long-legged raider', clade:'Dorylinae', caste:'soldier', habitat:'Tropical forest raids', diet:'Coordinated predation', notes:'Thorax and legs favor sustained column movement and raid defense.',
+        traits:{ mandibleLength:3.7, mandibleCurvature:0.31, thoraxRatio:1.44, headWidth:3.1, bodyLength:14.8, legLength:12.2, spineLength:0.1, eyeSize:0.3 },
+        casteDiff:{ worker:0.84, soldier:1.00, queen:2.74 },
+        body:{ head:[2.8,1.6,2.7], mesosoma:[3.2,1.6,2.2], gaster:[2.6,1.9,2.7], color:'#6a3b31', mandibleScale:1.35, legScale:1.35, spines:false },
+        ecology:['swarm raid','nomadism','colony warfare'],
+        phylo:{ x:370, y:260, parent:'dorylinae-root' }
+      },
+      {
+        id:'camponotus-pennsylvanicus', species:'Camponotus pennsylvanicus', common:'Carpenter ant', role:'Wood excavator', bodyPlan:'generalist robust', clade:'Formicinae', caste:'worker', habitat:'Deadwood and built structures', diet:'Honeydew and scavenging', notes:'Balanced thorax and moderate mandibles fit excavation plus foraging.',
+        traits:{ mandibleLength:2.2, mandibleCurvature:0.49, thoraxRatio:1.28, headWidth:2.8, bodyLength:11.2, legLength:8.5, spineLength:0.0, eyeSize:0.7 },
+        casteDiff:{ worker:1.00, soldier:1.18, queen:1.87 },
+        body:{ head:[2.5,1.5,2.5], mesosoma:[2.9,1.7,1.9], gaster:[2.5,2.0,2.9], color:'#1f1d1e', mandibleScale:0.95, legScale:1.0, spines:false },
+        ecology:['excavation','generalist foraging','nest defense'],
+        phylo:{ x:370, y:100, parent:'formicinae-root' }
+      },
+      {
+        id:'cataglyphis-bicolor', species:'Cataglyphis bicolor', common:'Desert runner ant', role:'Thermal scavenger', bodyPlan:'cursorial gracile', clade:'Formicinae', caste:'worker', habitat:'Hot arid plains', diet:'Scavenging', notes:'Long legs and narrow body improve thermal clearance and running efficiency.',
+        traits:{ mandibleLength:1.9, mandibleCurvature:0.27, thoraxRatio:1.18, headWidth:2.1, bodyLength:9.8, legLength:11.7, spineLength:0.0, eyeSize:0.9 },
+        casteDiff:{ worker:1.00, soldier:1.00, queen:1.51 },
+        body:{ head:[2.0,1.2,2.0], mesosoma:[2.4,1.2,1.6], gaster:[2.0,1.5,2.3], color:'#b06d3f', mandibleScale:0.9, legScale:1.42, spines:false },
+        ecology:['heat tolerance','fast running','scavenging'],
+        phylo:{ x:455, y:160, parent:'formicinae-root' }
+      }
+    ]).map(deriveTraitsFromLandmarks);
+
+    async function loadExternalAntscan(){
+      try {
+        const res = await fetch('./assets/antscan-specimens.json');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data?.specimens) && data.specimens.length) {
+          window.ANTSCAN_SPECIMENS = data.specimens.map(deriveTraitsFromLandmarks);
+          location.reload();
+        }
+      } catch (e) {}
+    }
+
+    const phyloRoots = {
+      root:{ x:40, y:240, label:'Formicidae' },
+      'myrmicinae-root':{ x:90, y:120, label:'Myrmicinae', parent:'root' },
+      'ponerinae-root':{ x:90, y:340, label:'Ponerinae', parent:'root' },
+      'formicinae-root':{ x:320, y:140, label:'Formicinae', parent:'root' },
+      'dorylinae-root':{ x:320, y:280, label:'Dorylinae', parent:'root' }
+    };
+
+    const measureModes = [
+      { key:'mandible', label:'Mandible shape', metrics:['mandibleLength','mandibleCurvature'] },
+      { key:'thorax', label:'Thorax proportions', metrics:['thoraxRatio','legLength'] },
+      { key:'caste', label:'Caste differences', metrics:['worker','soldier','queen'] }
+    ];
+    const casteModes = ['worker','soldier','queen'];
+    const museumModes = [
+      { key:'gallery', label:'3D gallery', text:'Inspect body segments and landmark handles in an orbitable specimen viewer.' },
+      { key:'compare', label:'Comparative anatomy', text:'Hold two species side-by-side and quantify how anatomy shifts with ecology.' },
+      { key:'phylo', label:'Phylogeny link', text:'Project morphology onto the tree to spot repeated solutions evolving in distant clades.' }
+    ];
+
+    const state = {
+      search:'', role:'all', bodyPlan:'all', caste:'worker', measure:'mandible', mode:'gallery',
+      selected:['atta-cephalotes','odontomachus-bauri'], spinning:true
+    };
+
+    const els = {
+      searchInput: document.getElementById('searchInput'), roleSelect: document.getElementById('roleSelect'), bodyPlanSelect: document.getElementById('bodyPlanSelect'),
+      casteChips: document.getElementById('casteChips'), measureChips: document.getElementById('measureChips'), modeButtons: document.getElementById('modeButtons'),
+      modeInsight: document.getElementById('modeInsight'), specimenCount: document.getElementById('specimenCount'), roleCount: document.getElementById('roleCount'), bodyPlanCount: document.getElementById('bodyPlanCount'), convergenceCount: document.getElementById('convergenceCount'),
+      speciesCards: document.getElementById('speciesCards'), resultCount: document.getElementById('resultCount'), measurementGrid: document.getElementById('measurementGrid'), measurementSummary: document.getElementById('measurementSummary'), compareTable: document.getElementById('compareTable'),
+      convergenceInsight: document.getElementById('convergenceInsight'), phylogenySvg: document.getElementById('phylogenySvg'), themeToggle: document.getElementById('themeToggle'), randomizeBtn: document.getElementById('randomizeBtn'),
+      spinBtn: document.getElementById('spinBtn'), resetViewBtn: document.getElementById('resetViewBtn'), swapBtn: document.getElementById('swapBtn')
+    };
+
+    const roleOptions = [...new Set(specimens.map(s => s.role))];
+    const bodyPlanOptions = [...new Set(specimens.map(s => s.bodyPlan))];
+    const convergencePairs = [
+      ['eciton-burchellii','cataglyphis-bicolor','Long-legged locomotor solutions evolved in distantly related raiding and desert-running ants.'],
+      ['atta-cephalotes','camponotus-pennsylvanicus','Robust head-thorax architecture converges where cutting and excavation both demand high bite-force transmission.'],
+      ['cephalotes-atratus','atta-cephalotes','Spine-assisted defense appears in distinct ecological settings: canopy armor versus agricultural defense.']
+    ];
+
+    roleOptions.forEach(role => {
+      const opt = document.createElement('option'); opt.value = role; opt.textContent = role; els.roleSelect.append(opt);
+    });
+    bodyPlanOptions.forEach(bp => {
+      const opt = document.createElement('option'); opt.value = bp; opt.textContent = bp; els.bodyPlanSelect.append(opt);
+    });
+
+    function makeChip(label, active, onClick){
+      const btn = document.createElement('button');
+      btn.className = 'chip' + (active ? ' active' : '');
+      btn.textContent = label;
+      btn.type = 'button';
+      btn.addEventListener('click', onClick);
+      return btn;
+    }
+
+    function specimenById(id){ return specimens.find(s => s.id === id); }
+    function filteredSpecimens(){
+      return specimens.filter(s => {
+        const text = `${s.species} ${s.common} ${s.role} ${s.bodyPlan} ${s.ecology.join(' ')}`.toLowerCase();
+        return (state.role === 'all' || s.role === state.role)
+          && (state.bodyPlan === 'all' || s.bodyPlan === state.bodyPlan)
+          && (!state.search || text.includes(state.search.toLowerCase()));
+      });
+    }
+
+    function formatMetric(value, suffix=''){
+      return `${Number(value).toFixed(2)}${suffix}`;
+    }
+
+    function dist(a,b){ return Math.sqrt((a[0]-b[0])**2 + (a[1]-b[1])**2 + (a[2]-b[2])**2); }
+    function midpoint(a,b){ return [(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2]; }
+    function deriveTraitsFromLandmarks(specimen){
+      const lm = specimen.landmarks;
+      if(!lm) return specimen;
+      const mandibleLength = (dist(lm.mandible_tip_left, lm.mandible_base) + dist(lm.mandible_tip_right, lm.mandible_base)) / 2;
+      const thoraxLength = dist(lm.thorax_anterior, lm.thorax_posterior);
+      const legSpan = dist(lm.leg_anchor_left, lm.leg_anchor_right);
+      specimen.traits = specimen.traits || {};
+      specimen.traits.mandibleLength = specimen.traits.mandibleLength ?? mandibleLength;
+      specimen.traits.thoraxRatio = specimen.traits.thoraxRatio ?? (thoraxLength / Math.max(legSpan, 0.001));
+      specimen.traits.legLength = specimen.traits.legLength ?? (legSpan * 0.95);
+      specimen.derived = { mandibleLength, thoraxLength, legSpan, landmarkMidline: midpoint(lm.mandible_base, lm.thorax_posterior) };
+      return specimen;
+    }
+
+    function renderFilters(){
+      els.casteChips.innerHTML = '';
+      casteModes.forEach(mode => els.casteChips.append(makeChip(mode, state.caste === mode, ()=>{ state.caste = mode; render(); })));
+      els.measureChips.innerHTML = '';
+      measureModes.forEach(mode => els.measureChips.append(makeChip(mode.label, state.measure === mode.key, ()=>{ state.measure = mode.key; render(); })));
+      els.modeButtons.innerHTML = '';
+      museumModes.forEach(mode => {
+        const btn = document.createElement('button');
+        btn.className = 'button' + (state.mode === mode.key ? ' primary' : '');
+        btn.type = 'button';
+        btn.textContent = mode.label;
+        btn.addEventListener('click', ()=>{ state.mode = mode.key; render(); });
+        els.modeButtons.append(btn);
+      });
+      els.modeInsight.textContent = museumModes.find(m => m.key === state.mode).text;
+      els.searchInput.value = state.search;
+      els.roleSelect.value = state.role;
+      els.bodyPlanSelect.value = state.bodyPlan;
+    }
+
+    function renderSpeciesCards(list){
+      els.speciesCards.innerHTML = '';
+      if(!list.length){
+        els.speciesCards.innerHTML = '<div class="empty panel" style="grid-column:1/-1;">No specimens match the current ecological and body-plan filters.</div>';
+        return;
+      }
+      list.forEach(specimen => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        const active = state.selected.includes(specimen.id);
+        card.className = 'species-card' + (active ? ' active' : '');
+        card.innerHTML = `
+          <div>
+            <div class="eyebrow">${specimen.common}</div>
+            <h4>${specimen.species}</h4>
+          </div>
+          <div class="traits">
+            <div><strong>Role:</strong> ${specimen.role}</div>
+            <div><strong>Body plan:</strong> ${specimen.bodyPlan}</div>
+            <div><strong>Clade:</strong> ${specimen.clade}</div>
+          </div>
+        `;
+        card.addEventListener('click', ()=>{
+          if (state.selected[0] === specimen.id) return;
+          state.selected = [specimen.id, state.selected[0]];
+          render();
+        });
+        els.speciesCards.append(card);
+      });
+      els.resultCount.textContent = `${list.length} on display`;
+    }
+
+    function renderMeasurements(){
+      const [a,b] = state.selected.map(specimenById);
+      let cards = [];
+      if(state.measure === 'caste'){
+        cards = casteModes.map(mode => ({ label: `${mode} size factor`, a: a.casteDiff[mode], b: b.casteDiff[mode], suffix:'×' }));
+        els.measurementSummary.textContent = `${a.common} vs ${b.common}`;
+      } else if(state.measure === 'mandible'){
+        cards = [
+          { label:'Mandible length', a:a.traits.mandibleLength, b:b.traits.mandibleLength, suffix:' mm' },
+          { label:'Landmark mandibular span', a:a.derived?.mandibleLength ?? a.traits.mandibleLength, b:b.derived?.mandibleLength ?? b.traits.mandibleLength, suffix:' mm' },
+          { label:'Mandible curvature', a:a.traits.mandibleCurvature, b:b.traits.mandibleCurvature, suffix:'' },
+          { label:'Head width', a:a.traits.headWidth, b:b.traits.headWidth, suffix:' mm' },
+          { label:'Predatory leverage index', a:(a.traits.mandibleLength/a.traits.headWidth), b:(b.traits.mandibleLength/b.traits.headWidth), suffix:'' }
+        ];
+        els.measurementSummary.textContent = 'Shape landmarks highlighted in green';
+      } else {
+        cards = [
+          { label:'Thorax ratio', a:a.traits.thoraxRatio, b:b.traits.thoraxRatio, suffix:'' },
+          { label:'Landmark thorax length', a:a.derived?.thoraxLength ?? a.traits.thoraxRatio, b:b.derived?.thoraxLength ?? b.traits.thoraxRatio, suffix:' mm' },
+          { label:'Leg length', a:a.traits.legLength, b:b.traits.legLength, suffix:' mm' },
+          { label:'Body length', a:a.traits.bodyLength, b:b.traits.bodyLength, suffix:' mm' },
+          { label:'Locomotion index', a:(a.traits.legLength/a.traits.bodyLength), b:(b.traits.legLength/b.traits.bodyLength), suffix:'' }
+        ];
+        els.measurementSummary.textContent = 'Mesosoma and leg axes emphasized';
+      }
+      els.measurementGrid.innerHTML = cards.map(card => {
+        const delta = card.b - card.a;
+        const trendColor = delta > 0 ? 'var(--color-orange)' : delta < 0 ? 'var(--color-primary)' : 'var(--color-text-muted)';
+        return `<div class="metric"><span class="eyebrow">${card.label}</span><strong>${formatMetric(card.a, card.suffix)}</strong><div class="muted">${a.common}</div><div style="height:10px"></div><strong style="color:${trendColor}">${formatMetric(card.b, card.suffix)}</strong><div class="muted">${b.common}</div></div>`;
+      }).join('');
+    }
+
+    function renderCompareTable(){
+      const [a,b] = state.selected.map(specimenById);
+      const rows = [
+        ['Common name', a.common, b.common],
+        ['Ecological role', a.role, b.role],
+        ['Body plan', a.bodyPlan, b.bodyPlan],
+        ['Habitat', a.habitat, b.habitat],
+        ['Mandible strategy', `${formatMetric(a.traits.mandibleLength,' mm')} length, curvature ${formatMetric(a.traits.mandibleCurvature)}`, `${formatMetric(b.traits.mandibleLength,' mm')} length, curvature ${formatMetric(b.traits.mandibleCurvature)}`],
+        ['Thorax profile', `ratio ${formatMetric(a.traits.thoraxRatio)}`, `ratio ${formatMetric(b.traits.thoraxRatio)}`],
+        ['Caste scaling', `worker ${a.casteDiff.worker}×, soldier ${a.casteDiff.soldier}×, queen ${a.casteDiff.queen}×`, `worker ${b.casteDiff.worker}×, soldier ${b.casteDiff.soldier}×, queen ${b.casteDiff.queen}×`],
+        ['Functional note', a.notes, b.notes],
+        ['Landmark-derived metrics', a.derived ? `mandible ${formatMetric(a.derived.mandibleLength,' mm')}, thorax ${formatMetric(a.derived.thoraxLength,' mm')}, leg span ${formatMetric(a.derived.legSpan,' mm')}` : 'No landmarks loaded', b.derived ? `mandible ${formatMetric(b.derived.mandibleLength,' mm')}, thorax ${formatMetric(b.derived.thoraxLength,' mm')}, leg span ${formatMetric(b.derived.legSpan,' mm')}` : 'No landmarks loaded']
+      ];
+      els.compareTable.innerHTML = `
+        <thead><tr><th>Trait</th><th>${a.species}</th><th>${b.species}</th></tr></thead>
+        <tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody>
+      `;
+    }
+
+    function renderPhylogeny(){
+      const svg = els.phylogenySvg;
+      svg.innerHTML = '';
+      const NS = 'http://www.w3.org/2000/svg';
+      const add = (name, attrs) => {
+        const el = document.createElementNS(NS, name);
+        Object.entries(attrs).forEach(([k,v]) => el.setAttribute(k,v));
+        svg.append(el);
+        return el;
+      };
+      Object.entries(phyloRoots).forEach(([id,node]) => {
+        if(node.parent){
+          const parent = phyloRoots[node.parent];
+          add('path', { d:`M ${parent.x} ${parent.y} L ${node.x-28} ${parent.y} L ${node.x-28} ${node.y} L ${node.x} ${node.y}`, fill:'none', stroke:'currentColor', 'stroke-opacity':'0.28', 'stroke-width':'2' });
+        }
+      });
+      specimens.forEach(specimen => {
+        const parent = phyloRoots[specimen.phylo.parent];
+        add('path', { d:`M ${parent.x} ${parent.y} L ${specimen.phylo.x-26} ${parent.y} L ${specimen.phylo.x-26} ${specimen.phylo.y} L ${specimen.phylo.x} ${specimen.phylo.y}`, fill:'none', stroke:'currentColor', 'stroke-opacity':'0.26', 'stroke-width':'2' });
+      });
+      Object.values(phyloRoots).forEach(node => {
+        add('circle', { cx:node.x, cy:node.y, r:6, fill:'var(--color-text-muted)' });
+        const text = add('text', { x:node.x + 10, y:node.y + 4, fill:'currentColor', 'font-size':'12', 'font-family':'Satoshi, sans-serif' });
+        text.textContent = node.label;
+      });
+      specimens.forEach(specimen => {
+        const selected = state.selected.includes(specimen.id);
+        const convergenceHit = convergencePairs.some(([a,b]) => (a===specimen.id || b===specimen.id) && state.selected.includes(a) && state.selected.includes(b));
+        add('circle', { cx:specimen.phylo.x, cy:specimen.phylo.y, r:selected ? 11 : 8, fill:selected ? 'var(--color-primary)' : convergenceHit ? 'var(--color-blue)' : 'var(--color-orange)', opacity:selected ? '1' : '0.88' });
+        const text = add('text', { x:specimen.phylo.x + 12, y:specimen.phylo.y + 4, fill:'currentColor', 'font-size':'12', 'font-family':'Satoshi, sans-serif' });
+        text.textContent = specimen.species;
+      });
+      const [a,b] = state.selected;
+      const found = convergencePairs.find(([x,y]) => (x===a && y===b) || (x===b && y===a));
+      els.convergenceInsight.textContent = found ? found[2] : 'Select two distant clades to test whether similar morphologies represent shared ancestry or functional convergence.';
+    }
+
+    const viewer = { scene:null, camera:null, renderer:null, controls:null, groups:[], markers:[], frame:0, active:true, meshCache:new Map(), loader:null };
+
+    function createPlaceholderAnt(specimen, color, xOffset){
+      const group = new THREE.Group();
+      const material = new THREE.MeshStandardMaterial({ color, metalness:0.08, roughness:0.82 });
+      const accentMaterial = new THREE.MeshStandardMaterial({ color:0x6daa45, emissive:0x17320f, emissiveIntensity:0.15, roughness:0.6 });
+      const seg = (geo, pos, rot=[0,0,0]) => { const mesh = new THREE.Mesh(geo, material); mesh.position.set(...pos); mesh.rotation.set(...rot); group.add(mesh); return mesh; };
+      const [hx,hy,hz] = specimen.body.head;
+      const [mx,my,mz] = specimen.body.mesosoma;
+      const [gx,gy,gz] = specimen.body.gaster;
+      seg(new THREE.SphereGeometry(hx*0.28, 36, 36), [xOffset-1.9, 0.35, 0]);
+      seg(new THREE.SphereGeometry(mx*0.30, 36, 36), [xOffset, 0.15, 0]);
+      seg(new THREE.SphereGeometry(gx*0.34, 36, 36), [xOffset+2.2, 0.2, 0]);
+      const thorax = seg(new THREE.CapsuleGeometry(my*0.34, mx*0.65, 10, 18), [xOffset+0.1, 0.25, 0], [0,0,Math.PI/2]);
+      thorax.scale.set(1,1,mz/2);
+      const mandibleGeo = new THREE.CapsuleGeometry(0.08, specimen.body.mandibleScale*1.05, 6, 10);
+      const mand1 = new THREE.Mesh(mandibleGeo, material); mand1.position.set(xOffset-2.85, 0.28, 0.34); mand1.rotation.set(0,0,-0.8 + specimen.traits.mandibleCurvature);
+      const mand2 = mand1.clone(); mand2.position.z = -0.34; mand2.rotation.z = 0.8 - specimen.traits.mandibleCurvature;
+      group.add(mand1, mand2);
+      for(let i=0;i<3;i++){
+        const z = (i-1)*0.75;
+        const legLength = 1.05*specimen.body.legScale + (i===2?0.18:0);
+        const legGeo = new THREE.CylinderGeometry(0.05,0.05,legLength,10);
+        const left = new THREE.Mesh(legGeo, material); left.position.set(xOffset-0.8 + i*1.15, -0.75, z+0.78); left.rotation.z = 0.72 + i*0.05;
+        const right = left.clone(); right.position.z = z-0.78; right.rotation.z = -0.72 - i*0.05;
+        group.add(left,right);
+      }
+      if(specimen.body.spines){
+        const spineGeo = new THREE.ConeGeometry(0.12, 0.5 + specimen.traits.spineLength*0.18, 8);
+        const s1 = new THREE.Mesh(spineGeo, material); s1.position.set(xOffset+0.1, 0.95, 0.45); s1.rotation.z = -0.3;
+        const s2 = s1.clone(); s2.position.z = -0.45; group.add(s1,s2);
+      }
+      const highlightPoints = state.measure === 'mandible'
+        ? [[xOffset-2.45,0.36,0.35],[xOffset-2.45,0.36,-0.35],[xOffset-1.9,0.35,0]]
+        : state.measure === 'thorax'
+        ? [[xOffset-0.2,0.42,0],[xOffset+0.95,-0.62,0.8],[xOffset+0.95,-0.62,-0.8]]
+        : [[xOffset-1.9,0.35,0],[xOffset+0.1,0.15,0],[xOffset+2.2,0.2,0]];
+      highlightPoints.forEach(([x,y,z]) => {
+        const marker = new THREE.Mesh(new THREE.SphereGeometry(0.09,16,16), accentMaterial);
+        marker.position.set(x,y,z); group.add(marker); viewer.markers.push(marker);
+      });
+      return group;
+    }
+
+    async function createAntGroup(specimen, color, xOffset){
+      if (specimen.meshUrl) {
+        try {
+          const cached = viewer.meshCache.get(specimen.meshUrl);
+          const loaded = cached || await viewer.loader.loadAsync(specimen.meshUrl);
+          if (!cached) viewer.meshCache.set(specimen.meshUrl, loaded);
+          const root = loaded.scene ? loaded.scene.clone(true) : loaded.scenes?.[0]?.clone(true);
+          if (root) {
+            const box = new THREE.Box3().setFromObject(root);
+            const size = box.getSize(new THREE.Vector3());
+            const center = box.getCenter(new THREE.Vector3());
+            root.position.sub(center);
+            const maxDim = Math.max(size.x || 1, size.y || 1, size.z || 1);
+            const scale = 5.5 / maxDim;
+            root.scale.setScalar(scale);
+            root.position.x += xOffset;
+            root.traverse(obj => {
+              if (obj.isMesh) {
+                obj.castShadow = true;
+                obj.receiveShadow = true;
+                obj.material = new THREE.MeshStandardMaterial({ color, roughness:0.82, metalness:0.06 });
+              }
+            });
+            const holder = new THREE.Group();
+            holder.add(root);
+            const highlightPoints = state.measure === 'mandible'
+              ? [[xOffset-1.8,0.4,0.5],[xOffset-1.8,0.4,-0.5],[xOffset-1.0,0.35,0]]
+              : state.measure === 'thorax'
+              ? [[xOffset,0.55,0],[xOffset+1.2,-0.5,0.9],[xOffset+1.2,-0.5,-0.9]]
+              : [[xOffset-1.1,0.35,0],[xOffset,0.1,0],[xOffset+1.8,0.2,0]];
+            const accentMaterial = new THREE.MeshStandardMaterial({ color:0x6daa45, emissive:0x17320f, emissiveIntensity:0.15, roughness:0.6 });
+            highlightPoints.forEach(([x,y,z]) => {
+              const marker = new THREE.Mesh(new THREE.SphereGeometry(0.09,16,16), accentMaterial);
+              marker.position.set(x,y,z); holder.add(marker); viewer.markers.push(marker);
+            });
+            return holder;
+          }
+        } catch (e) {
+          console.warn('Mesh load failed, using placeholder', specimen.meshUrl, e);
+        }
+      }
+      return createPlaceholderAnt(specimen, color, xOffset);
+    }
+
+    function initViewer(){
+      const container = document.getElementById('viewer3d');
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x121212);
+      const camera = new THREE.PerspectiveCamera(35, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 5.3, 15.5);
+      const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      container.appendChild(renderer.domElement);
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true; controls.target.set(0,0.2,0);
+      const hemi = new THREE.HemisphereLight(0xffffff, 0x111111, 1.0);
+      const dir = new THREE.DirectionalLight(0xffffff, 0.8);
+      dir.position.set(4,6,4);
+      const backLight = new THREE.DirectionalLight(0xffffff, 0.3);
+      backLight.position.set(-4,2,-4);
+      scene.add(hemi, dir, backLight);
+      const floor = new THREE.Mesh(new THREE.CircleGeometry(18, 64), new THREE.MeshStandardMaterial({ color:0x1d1c1a, transparent:true, opacity:0.85 }));
+      floor.rotation.x = -Math.PI/2; floor.position.y = -1.35; scene.add(floor);
+      const grid = new THREE.GridHelper(20, 20, 0x4f98a3, 0x393836); grid.position.y = -1.34; grid.material.opacity = 0.2; grid.material.transparent = true; scene.add(grid);
+      viewer.scene = scene; viewer.camera = camera; viewer.renderer = renderer; viewer.controls = controls; viewer.loader = new GLTFLoader();
+      window.addEventListener('resize', () => {
+        if(!viewer.renderer) return;
+        const w = container.clientWidth, h = container.clientHeight;
+        viewer.camera.aspect = w/h; viewer.camera.updateProjectionMatrix(); viewer.renderer.setSize(w,h);
+      });
+      animate();
+    }
+
+    async function updateViewer(){
+      if(!viewer.scene) return;
+      viewer.groups.forEach(g => viewer.scene.remove(g));
+      viewer.groups = []; viewer.markers = [];
+      const [first, second] = state.selected.map(specimenById);
+      const colorA = getComputedStyle(document.documentElement).getPropertyValue('--color-primary').trim();
+      const colorB = getComputedStyle(document.documentElement).getPropertyValue('--color-orange').trim();
+      const groups = await Promise.all([
+        createAntGroup(first, colorA || '#4f98a3', -3.1),
+        createAntGroup(second, colorB || '#fdab43', 3.1)
+      ]);
+      viewer.groups.push(...groups);
+      viewer.groups.forEach(g => viewer.scene.add(g));
+    }
+
+    function animate(){
+      requestAnimationFrame(animate);
+      if(!viewer.renderer) return;
+      viewer.frame += 0.01;
+      if(state.spinning){
+        viewer.groups.forEach((group, i) => { group.rotation.y += 0.004 + i*0.0008; });
+        viewer.markers.forEach((marker, i) => { marker.scale.setScalar(1 + Math.sin(viewer.frame*3 + i)*0.08); });
+      }
+      viewer.controls.update();
+      viewer.renderer.render(viewer.scene, viewer.camera);
+    }
+
+    function renderStats(){
+      els.specimenCount.textContent = specimens.length;
+      els.roleCount.textContent = roleOptions.length;
+      els.bodyPlanCount.textContent = bodyPlanOptions.length;
+      els.convergenceCount.textContent = convergencePairs.length;
+    }
+
+    function render(){
+      renderFilters();
+      const list = filteredSpecimens();
+      if(!list.some(s => s.id === state.selected[0])) state.selected[0] = list[0]?.id || specimens[0].id;
+      if(!specimens.some(s => s.id === state.selected[1]) || state.selected[1] === state.selected[0]) state.selected[1] = specimens.find(s => s.id !== state.selected[0]).id;
+      renderSpeciesCards(list);
+      renderMeasurements();
+      renderCompareTable();
+      renderPhylogeny();
+      updateViewer();
+    }
+
+    els.searchInput.addEventListener('input', e => { state.search = e.target.value; render(); });
+    els.roleSelect.addEventListener('change', e => { state.role = e.target.value; render(); });
+    els.bodyPlanSelect.addEventListener('change', e => { state.bodyPlan = e.target.value; render(); });
+    els.randomizeBtn.addEventListener('click', () => {
+      const pool = [...specimens].sort(() => Math.random() - 0.5).slice(0,2);
+      state.selected = [pool[0].id, pool[1].id]; render();
+    });
+    els.themeToggle.addEventListener('click', () => {
+      const root = document.documentElement;
+      root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      updateViewer();
+    });
+    els.spinBtn.addEventListener('click', () => { state.spinning = !state.spinning; els.spinBtn.textContent = state.spinning ? 'Pause rotation' : 'Resume rotation'; });
+    els.resetViewBtn.addEventListener('click', () => { viewer.camera.position.set(0,5.3,15.5); viewer.controls.target.set(0,0.2,0); viewer.controls.update(); });
+    els.swapBtn.addEventListener('click', () => { state.selected = [state.selected[1], state.selected[0]]; render(); });
+
+    renderStats();
+    renderFilters();
+    initViewer();
+    render();
+    loadExternalAntscan();
+  </script>
+</body>
+</html>
