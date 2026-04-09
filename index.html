@@ -340,7 +340,7 @@
         const data = await res.json();
         if (Array.isArray(data?.specimens) && data.specimens.length) {
           window.ANTSCAN_SPECIMENS = data.specimens.map(deriveTraitsFromLandmarks);
-          location.reload();
+          /* ANTSCAN MUSEUM: removed auto-reload */ render();
         }
       } catch (e) {}
     }
